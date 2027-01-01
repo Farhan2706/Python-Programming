@@ -1,1 +1,2 @@
-print(name[-6:-1])
+
+        # Message displayed whenever a new object is created

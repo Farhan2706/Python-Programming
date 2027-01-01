@@ -1,21 +1,45 @@
-import random
+# Creating a class named employee
+class employee:
 
-def game():
-    score = random.randint(1,60)
-    print("Current Score : ",score)
+    # Class attribute (common for all employees)
+    company_name = "Google"
 
-    with open("highscore.txt","r") as f:
-        hiscore = f.read()
+    # Constructor with language as a default argument
+    def __init__(self, name, salary, language="NULL"):
 
-        if(hiscore != ""):
-            hiscore = int(hiscore)
-        else:
-            hiscore = 0
+        # Initializing instance attributes
+        self.name = name
+        self.salary = salary
+        self.language = language
 
-        if(score > hiscore):
-            with open("highscore.txt","w") as f:
-                f.write(str(score))
-        else:
-            print("Old High Score : ",hiscore)
+        # Message displayed whenever a new object is created
+        print("\nAdding New Database..")
 
-game()
+
+# Creating Employee 1 object
+emp1 = employee("Rahul", 75000, "cpp")
+
+# Displaying Employee 1 details using f-string
+print(f"Employee Name : {emp1.name} \nSalary : {emp1.salary} \nLanguage : {emp1.language} \nCompany Name : {emp1.company_name}")
+
+
+# Creating Employee 2 object
+emp2 = employee("Junaid", 85000, "Java")
+
+# Displaying Employee 2 details
+print(f"Employee Name : {emp2.name} \nSalary : {emp2.salary} \nLanguage : {emp2.language} \nCompany Name : {emp2.company_name}")
+
+
+# Creating Employee 3 object
+emp3 = employee("Arjun", 90000, "python")
+
+# Displaying Employee 3 details
+print(f"Employee Name : {emp3.name} \nSalary : {emp3.salary} \nLanguage : {emp3.language} \nCompany Name : {emp3.company_name}")
+
+
+# Creating Employee 4 object without providing language
+# Default argument "NULL" will automatically be assigned
+emp4 = employee("Aman", 105000)
+
+# Displaying Employee 4 details
+print(f"Employee Name : {emp4.name} \nSalary : {emp4.salary} \nLanguage : {emp4.language} \nCompany Name : {emp4.company_name}")
